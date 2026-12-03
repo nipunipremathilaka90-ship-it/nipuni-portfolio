@@ -1,0 +1,1493 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Nipuni Premathilaka | IT Undergraduate & Web Developer</title>
+<meta name="description" content="Nipuni Premathilaka is an IT undergraduate from Sri Lanka interested in web development, Laravel, PHP, MySQL and software engineering.">
+<meta name="author" content="Nipuni Premathilaka">
+<meta name="keywords" content="Nipuni Premathilaka, IT Undergraduate, Web Developer, Laravel, PHP, MySQL, Portfolio">
+<meta name="theme-color" content="#06152E">
+
+<meta property="og:title" content="Nipuni Premathilaka | IT Portfolio">
+<meta property="og:description" content="Explore my projects, skills, education and experience.">
+<meta property="og:type" content="website">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================
+   NAVY BLUE PORTFOLIO THEME
+========================================= */
+
+:root {
+    --bg: #06152E;
+    --surface: #0C2344;
+    --ink: #EAF1FF;
+    --muted: #AFC1DC;
+
+    --accent: #6EA8FF;
+    --accent-ink: #06152E;
+
+    --tint: #153B60;
+    --tint-ink: #BBD8FF;
+
+    --line: #24466F;
+
+    --code-bg: #030D1D;
+    --code-ink: #DCE8FF;
+    --code-key: #82B5FF;
+    --code-str: #8DE0B5;
+
+    --shadow: 0 15px 35px -15px rgba(0,0,0,.65);
+}
+
+/* LIGHT THEME */
+
+:root[data-theme="light"] {
+    --bg: #F4F7FC;
+    --surface: #FFFFFF;
+    --ink: #16203A;
+    --muted: #5A6684;
+
+    --accent: #2757D8;
+    --accent-ink: #FFFFFF;
+
+    --tint: #DDF4E8;
+    --tint-ink: #145A3A;
+
+    --line: #DAE1EF;
+
+    --code-bg: #16203A;
+    --code-ink: #DCE5FA;
+    --code-key: #8FB3FF;
+    --code-str: #8DE0B5;
+
+    --shadow: 0 12px 32px -18px rgba(22,32,58,.35);
+}
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif;
+    transition: background .3s ease, color .3s ease;
+}
+
+h1,h2,h3 {
+    font-family: "Bricolage Grotesque",system-ui,sans-serif;
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+button {
+    font: inherit;
+}
+
+.wrap {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* NAVIGATION */
+
+header.bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6,21,46,.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+}
+
+:root[data-theme="light"] header.bar {
+    background: rgba(244,247,252,.94);
+}
+
+.bar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+}
+
+.logo {
+    font: 800 1.15rem "Bricolage Grotesque",sans-serif;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    white-space: nowrap;
+}
+
+.logo span {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: .55rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: .95rem;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+nav {
+    display: flex;
+    gap: 1.2rem;
+    font-weight: 500;
+    font-size: .94rem;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.icon-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: .6rem;
+    padding: .45rem .7rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: .2s;
+}
+
+.icon-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* HERO */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 4rem 0 3.5rem;
+    min-height: 520px;
+}
+
+.avatar {
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 50%;
+    border: 4px solid var(--surface);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    background: var(--accent);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--tint);
+    color: var(--tint-ink);
+    padding: .35rem .9rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: .93rem;
+}
+
+.badge i {
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.hero h1 {
+    font-size: clamp(2.8rem,8vw,5rem);
+    font-weight: 800;
+    margin: 1.25rem 0 1rem;
+    color: var(--ink);
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p.lead {
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 32rem;
+    margin: 0;
+}
+
+.btns {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: .7rem 1.2rem;
+    border-radius: .6rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 2px solid var(--accent);
+    transition: transform .2s, background .2s, opacity .2s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn.main {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.btn.alt {
+    color: var(--accent);
+    background: transparent;
+}
+
+.btn.alt:hover {
+    background: rgba(110,168,255,.1);
+}
+
+/* CODE CARD */
+
+.code {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    font: 400 .92rem/1.7 "IBM Plex Mono",monospace;
+    transition: transform .3s;
+}
+
+.code:hover {
+    transform: translateY(-5px);
+}
+
+.code .top {
+    display: flex;
+    gap: .4rem;
+    padding: .8rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.code .top i {
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+}
+
+.code .top i:nth-child(1) {
+    background: #FF6B6B;
+}
+
+.code .top i:nth-child(2) {
+    background: #FFD166;
+}
+
+.code .top i:nth-child(3) {
+    background: #06D6A0;
+}
+
+.code pre {
+    margin: 0;
+    padding: 1.1rem 1.2rem 1.3rem;
+    overflow-x: auto;
+}
+
+.k {
+    color: var(--code-key);
+}
+
+.s {
+    color: var(--code-str);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 3.5rem 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 4rem;
+}
+
+section h2 {
+    font-size: clamp(1.9rem,4vw,2.6rem);
+    margin-bottom: .6rem;
+    color: var(--ink);
+}
+
+section .sub {
+    color: var(--muted);
+    margin: 0 0 1.75rem;
+    max-width: 36rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(16rem,1fr));
+    gap: 1.25rem;
+}
+
+/* CARDS */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border-top: 3px solid var(--accent);
+    transition: transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+}
+
+.card h3 {
+    font-size: 1.35rem;
+    margin-bottom: .6rem;
+    color: var(--ink);
+}
+
+.card p {
+    color: var(--muted);
+    margin: 0 0 1rem;
+}
+
+.card ul.pts {
+    margin: 0 0 1.1rem;
+    padding-left: 1.2rem;
+    color: var(--muted);
+}
+
+.card ul.pts li {
+    margin: .3rem 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    padding: 0;
+    margin: 0 0 1.1rem;
+    list-style: none;
+}
+
+.tags li {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    padding: .2rem .6rem;
+    font-size: .88rem;
+    color: var(--accent);
+}
+
+.links {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    font-weight: 500;
+}
+
+.links a {
+    text-decoration: none;
+    color: var(--accent);
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+.skill h3 {
+    font-size: 1.1rem;
+    margin-bottom: .8rem;
+}
+
+/* EDUCATION AND EXPERIENCE */
+
+.line {
+    position: relative;
+    padding-left: 1.6rem;
+    border-left: 2px solid var(--line);
+    padding-bottom: .8rem;
+}
+
+.line::before {
+    content: "";
+    position: absolute;
+    left: -.45rem;
+    top: .4rem;
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(110,168,255,.5);
+}
+
+.line h3 {
+    font-size: 1.25rem;
+    color: var(--ink);
+}
+
+.line p {
+    margin: .2rem 0 0;
+    color: var(--muted);
+}
+
+.line + .line {
+    margin-top: 1.75rem;
+}
+
+.line ul {
+    margin: .5rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+}
+
+.when {
+    font-size: .92rem;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+.plain {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+}
+
+.plain li {
+    margin: .5rem 0;
+}
+
+/* CERTIFICATES */
+
+.certificate {
+    overflow: hidden;
+}
+
+.certificate img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: .6rem;
+    border: 1px solid var(--line);
+    margin-bottom: 1rem;
+    transition: transform .3s;
+}
+
+.certificate:hover img {
+    transform: scale(1.02);
+}
+
+.certificate small {
+    color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact {
+    background: linear-gradient(135deg,#12345F,#0A2345,#06152E);
+    color: #F5F8FF;
+    border: 1px solid #315B8D;
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+}
+
+.contact h2 {
+    margin-bottom: .8rem;
+    color: #FFFFFF;
+}
+
+.contact p {
+    margin: 0 0 1.5rem;
+    max-width: 34rem;
+    color: #C5D6ED;
+}
+
+.contact .btn {
+    background: #6EA8FF;
+    color: #06152E;
+    border-color: #6EA8FF;
+    font-weight: 600;
+}
+
+.contact .btn.alt {
+    background: transparent;
+    color: #FFFFFF;
+    border-color: #83B5FF;
+}
+
+.contact .btn.alt:hover {
+    background: rgba(255,255,255,.1);
+}
+
+/* CONTACT FORM */
+
+.contact-form {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: .3rem;
+    color: #FFFFFF;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: .85rem 1rem;
+    border: 1px solid #4774A8;
+    border-radius: .55rem;
+    background: rgba(3,13,29,.5);
+    color: #FFFFFF;
+    font: inherit;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(255,255,255,.65);
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    justify-self: start;
+    background: #6EA8FF;
+    color: #06152E;
+    border: 0;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 2rem 0 3rem;
+    color: var(--muted);
+    font-size: .95rem;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .nav-right {
+        gap: .5rem;
+    }
+
+    nav {
+        gap: .75rem;
+        font-size: .86rem;
+    }
+}
+
+@media(max-width:760px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 2.5rem;
+        gap: 2rem;
+    }
+
+    .code {
+        margin-top: 1rem;
+    }
+
+    .bar .wrap {
+        min-height: 4rem;
+    }
+
+    .menu-btn {
+        display: inline-block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: 1rem 1.25rem;
+        flex-direction: column;
+        gap: .9rem;
+        box-shadow: var(--shadow);
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .contact {
+        padding: 1.5rem;
+    }
+}
+
+@media(max-width:450px) {
+    .hero h1 {
+        font-size: 2.7rem;
+    }
+
+    .btns {
+        gap: .55rem;
+    }
+
+    .btn {
+        padding: .65rem .85rem;
+        font-size: .92rem;
+    }
+
+    .contact {
+        padding: 1.25rem;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,*::before,*::after {
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="bar">
+    <div class="wrap">
+
+        <a class="logo" href="#top" aria-label="Nipuni Premathilaka home">
+            <span>NP</span>
+            Nipuni Premathilaka
+        </a>
+
+        <div class="nav-right">
+
+            <nav id="mainNav" aria-label="Main navigation">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+                <a href="#experience">Experience</a>
+                <a href="#more">Certificates</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀️</button>
+
+                <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<main id="top" class="wrap">
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <div>
+
+            <div class="avatar">
+                <img src="profile.jpg" alt="Portrait of Nipuni Premathilaka">
+            </div>
+
+            <span class="badge"><i></i> Open to IT internships</span>
+
+            <h1>Nipuni<br><span>Premathilaka</span></h1>
+
+            <p class="lead">
+                IT undergraduate building web applications with Laravel, PHP and MySQL.
+            </p>
+
+            <div class="btns">
+
+                <a class="btn main" href="#projects">View Projects</a>
+
+                <a class="btn alt" href="Nipuni_CV.pdf" download>Download CV</a>
+
+                <a class="btn alt"
+                   href="https://github.com/nipunipremathilaka90-ship-it"
+                   target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                <a class="btn alt"
+                   href="https://www.linkedin.com/in/nipuni-premathilaka-179968408/"
+                   target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+            </div>
+
+        </div>
+
+        <div class="code" aria-label="Developer profile code card">
+
+            <div class="top">
+                <i></i><i></i><i></i>
+            </div>
+
+<pre><span class="k">const</span> nipuni = {
+  <span class="k">role</span>: <span class="s">"IT Undergraduate"</span>,
+  <span class="k">studying</span>: <span class="s">"HNDIT, ATI Gampaha"</span>,
+  <span class="k">stack</span>: [
+    <span class="s">"Laravel"</span>,
+    <span class="s">"PHP"</span>,
+    <span class="s">"MySQL"</span>,
+    <span class="s">"JavaScript"</span>
+  ],
+  <span class="k">now</span>: <span class="s">"Intern at Source Code"</span>
+};</pre>
+
+        </div>
+
+    </div>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <h2>About Me</h2>
+
+        <p class="sub" style="max-width:44rem">
+            I’m a Higher National Diploma in IT student from Sri Lanka,
+            looking for an IT internship where I can apply my skills in
+            software development, web technologies and database management.
+
+            I enjoy developing projects from database design to responsive
+            user interfaces. I’m currently completing my internship at
+            Source Code and continuously improving my technical skills
+            through practical projects.
+        </p>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <h2>Projects</h2>
+
+        <p class="sub">
+            Full-stack web applications, built from database design to user interface.
+        </p>
+
+        <div class="grid">
+
+            <article class="card">
+
+                <h3>Zoo Management System</h3>
+
+                <p>
+                    Academic web application for managing a zoo, its animals and visitors.
+                </p>
+
+                <ul class="pts">
+                    <li>Animal and visitor management</li>
+                    <li>Online ticket booking with QR codes and payment system</li>
+                    <li>Admin dashboards with role-based access</li>
+                    <li>Database design, backend and responsive UI development</li>
+                </ul>
+
+                <ul class="tags">
+                    <li>Laravel 12</li>
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                    <li>Tailwind CSS</li>
+                </ul>
+
+                <div class="links">
+                    <a href="https://github.com/nipunipremathilaka90-ship-it"
+                       target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <h3>CleanCity</h3>
+
+                <p>
+                    Waste management platform where citizens report garbage problems
+                    and follow them until they are resolved.
+                </p>
+
+                <ul class="pts">
+                    <li>Citizen registration and garbage reporting</li>
+                    <li>Complaint tracking from Pending to Resolved</li>
+                    <li>Collection schedules by area and time</li>
+                    <li>Admin panel for complaints, users and reports</li>
+                </ul>
+
+                <ul class="tags">
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                    <li>JavaScript</li>
+                    <li>Leaflet Maps</li>
+                    <li>Chart.js</li>
+                </ul>
+
+                <div class="links">
+                    <a href="https://github.com/nipunipremathilaka90-ship-it"
+                       target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Sweet Bite Bakery</h3>
+
+                <p>
+                    Bakery website with a product showcase, contact form and private admin area.
+                </p>
+
+                <ul class="pts">
+                    <li>Product pages for cakes, cupcakes and pastries</li>
+                    <li>Admin login to add and edit products</li>
+                    <li>Customer message management</li>
+                    <li>Password hashing and CSRF protection</li>
+                </ul>
+
+                <ul class="tags">
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+
+                <div class="links">
+                    <a href="https://github.com/nipunipremathilaka90-ship-it"
+                       target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Guess the Number</h3>
+
+                <p>
+                    Colourful browser game where users guess a secret number.
+                </p>
+
+                <ul class="pts">
+                    <li>Friendly mascot and animated background</li>
+                    <li>Sound on/off button</li>
+                    <li>Best score saved in the browser</li>
+                </ul>
+
+                <ul class="tags">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+
+                <div class="links">
+                    <a href="https://claude.ai/artifact/S6hHBYFTF6xWZr28WooFU4"
+                       target="_blank" rel="noopener noreferrer">Play Game ↗</a>
+
+                    <a href="https://lnkd.in/gzwYGfSC"
+                       target="_blank" rel="noopener noreferrer">Project Post ↗</a>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Kids Spelling Game</h3>
+
+                <p>
+                    Interactive spelling game designed to help children practise
+                    English spelling in a fun way.
+                </p>
+
+                <ul class="pts">
+                    <li>Interactive learning activities</li>
+                    <li>Child-friendly game interface</li>
+                    <li>Designed for simple and enjoyable learning</li>
+                </ul>
+
+                <ul class="tags">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+
+                <div class="links">
+                    <a href="https://bright-dusk-831a4f.netlify.app"
+                       target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+
+                    <a href="https://lnkd.in/gyKK7Q_e"
+                       target="_blank" rel="noopener noreferrer">Project Post ↗</a>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <h3>Birds World</h3>
+
+                <p>
+                    A web project showcasing bird-related content and information.
+                </p>
+
+                <ul class="tags">
+                    <li>Web Development</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                </ul>
+
+                <div class="links">
+                    <a href="https://lnkd.in/g3isnDWQ"
+                       target="_blank" rel="noopener noreferrer">View Project ↗</a>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <h2>Technical Skills</h2>
+
+        <p class="sub">Tools and technologies I work with.</p>
+
+        <div class="grid">
+
+            <div class="card skill">
+
+                <h3>Programming Languages</h3>
+
+                <ul class="tags">
+                    <li>PHP</li>
+                    <li>Java</li>
+                    <li>JavaScript</li>
+                    <li>HTML5</li>
+                    <li>CSS</li>
+                </ul>
+
+            </div>
+
+            <div class="card skill">
+
+                <h3>Frameworks and Tools</h3>
+
+                <ul class="tags">
+                    <li>Laravel</li>
+                    <li>Tailwind CSS</li>
+                    <li>Bootstrap</li>
+                    <li>WordPress</li>
+                    <li>Git</li>
+                    <li>GitHub</li>
+                    <li>XAMPP</li>
+                    <li>VS Code</li>
+                    <li>Composer</li>
+                    <li>Vite</li>
+                </ul>
+
+            </div>
+
+            <div class="card skill">
+
+                <h3>Databases</h3>
+
+                <ul class="tags">
+                    <li>MySQL</li>
+                    <li>SQL</li>
+                    <li>Database Design</li>
+                </ul>
+
+            </div>
+
+            <div class="card skill">
+
+                <h3>Soft Skills</h3>
+
+                <ul class="tags">
+                    <li>Problem Solving</li>
+                    <li>Teamwork</li>
+                    <li>Communication</li>
+                    <li>Time Management</li>
+                    <li>Adaptability</li>
+                    <li>Quick Learner</li>
+                </ul>
+
+            </div>
+
+            <div class="card skill">
+
+                <h3>Languages</h3>
+
+                <ul class="tags">
+                    <li>Sinhala</li>
+                    <li>English</li>
+                    <li>Tamil</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+
+        <h2>Education</h2>
+
+        <div class="line">
+
+            <h3>Higher National Diploma in IT (HNDIT)</h3>
+
+            <p>ATI, Gampaha · <span class="when">Ongoing</span></p>
+
+            <ul>
+                <li>Software development, database systems, web applications,
+                OOP and system analysis</li>
+            </ul>
+
+        </div>
+
+        <div class="line">
+
+            <h3>Bachelor of Arts (BA)</h3>
+
+            <p>University of Kelaniya · <span class="when">Ongoing</span></p>
+
+        </div>
+
+        <div class="line">
+
+            <h3>G.C.E. Advanced Level</h3>
+
+            <p>Sinhala (A), Media (B), Economics (C)</p>
+
+        </div>
+
+        <div class="line">
+
+            <h3>G.C.E. Ordinary Level</h3>
+
+            <p>4 A passes, 3 B passes, 3 C passes</p>
+
+        </div>
+
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <section id="experience">
+
+        <h2>Experience</h2>
+
+        <div class="line">
+
+            <h3>IT Intern</h3>
+
+            <p>Source Code · <span class="when">Ongoing</span></p>
+
+            <ul>
+                <li>Applying web development and database skills on real projects</li>
+                <li>Developing practical technical and professional skills</li>
+            </ul>
+
+        </div>
+
+        <div class="line">
+
+            <h3>Audit Role</h3>
+
+            <p>Sanasa Bank · <span class="when">1 year</span></p>
+
+            <ul>
+                <li>Assisted audit activities and documentation</li>
+                <li>Maintained record accuracy</li>
+                <li>Developed teamwork and professional communication</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- CERTIFICATIONS -->
+
+    <section id="more">
+
+        <h2>Certifications and Achievements</h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>Certifications</h3>
+
+                <ul class="plain">
+                    <li>HR Management Diploma, SITC (BMICH)</li>
+                    <li>Advanced English (Distinction), British Way</li>
+                    <li>Presentation Skills, SLBC Training Institute</li>
+                    <li>Leadership and Personality Development, NYSC</li>
+                    <li>AI Fundamentals, LEARN – University of Peradeniya</li>
+                </ul>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Achievements</h3>
+
+                <ul class="plain">
+                    <li>1st place, National Street Drama Competition,
+                    Ministry of Education and Sri Lanka Sustainable Energy Authority (2017)</li>
+
+                    <li>1st place, Provincial Street Drama Competition,
+                    Energy Star Programme (2016)</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <h2 style="margin-top:2.5rem">Certificate Gallery</h2>
+
+        <p class="sub">
+            A collection of my professional and educational certificates.
+        </p>
+
+        <div class="grid">
+
+            <article class="card certificate">
+
+                <img src="images/certificates/ai-fundamentals.jpg"
+                     alt="AI Fundamentals certificate"
+                     loading="lazy">
+
+                <h3>AI Fundamentals</h3>
+
+                <small>University of Peradeniya</small>
+
+            </article>
+
+            <article class="card certificate">
+
+                <img src="images/certificates/hr-management.jpg"
+                     alt="HR Management certificate"
+                     loading="lazy">
+
+                <h3>HR Management Diploma</h3>
+
+                <small>SITC Campus</small>
+
+            </article>
+
+            <article class="card certificate">
+
+                <img src="images/certificates/english.jpg"
+                     alt="Advanced English certificate"
+                     loading="lazy">
+
+                <h3>Advanced English</h3>
+
+                <small>British Way</small>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <div class="contact">
+
+            <h2>Let's Work Together</h2>
+
+            <p>
+                I’m looking for an IT internship where I can develop my skills
+                and contribute to real-world projects. Feel free to contact me.
+            </p>
+
+            <div class="btns">
+
+                <a class="btn" href="mailto:nipunipremathilaka90@gmail.com">
+                    Email Me
+                </a>
+
+                <a class="btn alt"
+                   href="https://www.linkedin.com/in/nipuni-premathilaka-179968408/"
+                   target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+
+                <a class="btn alt"
+                   href="https://github.com/nipunipremathilaka90-ship-it"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <div>
+                    <label for="name">Your Name</label>
+
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your name" required>
+                </div>
+
+                <div>
+                    <label for="email">Your Email</label>
+
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div>
+                    <label for="message">Message</label>
+
+                    <textarea id="message" name="message"
+                              placeholder="Write your message..." required></textarea>
+                </div>
+
+                <button class="btn contact-submit" type="submit">
+                    Send Message →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="wrap">
+    © <span id="year"></span> Nipuni Premathilaka. All rights reserved.
+</footer>
+
+<script>
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+const menuBtn = document.getElementById("menuBtn");
+const mainNav = document.getElementById("mainNav");
+
+menuBtn.addEventListener("click", function() {
+
+    const isOpen = mainNav.classList.toggle("open");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+
+});
+
+document.querySelectorAll("#mainNav a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        mainNav.classList.remove("open");
+
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+
+    });
+
+});
+
+
+/* =========================================
+   DARK / LIGHT MODE
+========================================= */
+
+const themeBtn = document.getElementById("themeBtn");
+
+const savedTheme = localStorage.getItem("portfolio-theme-navy");
+
+if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+}
+
+function updateThemeButton() {
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    themeBtn.textContent =
+        currentTheme === "dark" ? "☀️" : "🌙";
+
+    themeBtn.setAttribute(
+        "aria-label",
+        currentTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+}
+
+updateThemeButton();
+
+themeBtn.addEventListener("click", function() {
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    const newTheme =
+        currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", newTheme);
+
+    localStorage.setItem("portfolio-theme-navy", newTheme);
+
+    updateThemeButton();
+
+});
+
+
+/* =========================================
+   FOOTER YEAR
+========================================= */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+/* =========================================
+   CONTACT FORM
+========================================= */
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+
+        alert("Please complete all fields.");
+        return;
+
+    }
+
+    const subject = encodeURIComponent(
+        "Portfolio Contact - Message from " + name
+    );
+
+    const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    window.location.href =
+        "mailto:nipunipremathilaka90@gmail.com?subject=" +
+        subject + "&body=" + body;
+
+});
+
+</script>
+
+</body>
+</html>
